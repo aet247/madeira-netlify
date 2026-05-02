@@ -1,0 +1,152 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+# Optional: set to false to disable editorial workflow (drafts)
+publish_mode: editorial_workflow
+
+collections:
+  - name: "listings"
+    label: "Business Listings"
+    label_singular: "Listing"
+    folder: "src/listings"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - label: "Business Name"
+        name: "name"
+        widget: "string"
+        hint: "Full legal or trading name of the business"
+
+      - label: "Tagline"
+        name: "tagline"
+        widget: "string"
+        required: false
+        hint: "One sentence — what does the business do? (shown on listing card)"
+
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - "Hotel"
+          - "Hotel & Spa"
+          - "Restaurant"
+          - "Food & Wine"
+          - "Car Rental"
+          - "Real Estate"
+          - "Eco & Nature"
+          - "Wellness & Spa"
+          - "Health & Wellness / Botanicals"
+          - "Accommodation"
+          - "Tours & Activities"
+          - "Health & Wellbeing"
+          - "Organic & Health"
+          - "Wholesale & Distribution"
+          - "Transport"
+          - "Services"
+          - "Other"
+
+      - label: "Featured"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        hint: "Featured listings appear at the top of the directory"
+
+      - label: "Regenerative Alignment"
+        name: "regen_fit"
+        widget: "select"
+        required: false
+        options:
+          - { label: "High — Regen Aligned", value: "high" }
+          - { label: "Medium — Eco Conscious", value: "medium" }
+          - { label: "Low — Local Business", value: "low" }
+        default: "low"
+
+      - label: "Description"
+        name: "body"
+        widget: "markdown"
+        hint: "Full description. Tell the story of the business — who they serve, what makes them special, why they belong in the Madeira Network."
+
+      - label: "Address"
+        name: "address"
+        widget: "string"
+        required: false
+        hint: "Street address or area (e.g. Funchal, Madeira)"
+
+      - label: "City"
+        name: "city"
+        widget: "string"
+        default: "Funchal"
+        required: false
+
+      - label: "Phone"
+        name: "phone"
+        widget: "string"
+        required: false
+        hint: "Include country code e.g. +351 291 000 000"
+
+      - label: "Email"
+        name: "email"
+        widget: "string"
+        required: false
+
+      - label: "Website"
+        name: "website"
+        widget: "string"
+        required: false
+        hint: "Full URL including https://"
+
+      - label: "Instagram"
+        name: "instagram"
+        widget: "string"
+        required: false
+        hint: "Handle only, no @ symbol (e.g. madeiranetwork)"
+
+      - label: "Facebook"
+        name: "facebook"
+        widget: "string"
+        required: false
+        hint: "Full Facebook URL"
+
+      - label: "WhatsApp"
+        name: "whatsapp"
+        widget: "string"
+        required: false
+        hint: "Number with country code for WhatsApp link"
+
+      - label: "Logo / Image"
+        name: "image"
+        widget: "image"
+        required: false
+        hint: "Upload a logo or representative photo (JPG or PNG, min 400×400)"
+
+      - label: "Rating"
+        name: "rating"
+        widget: "number"
+        required: false
+        value_type: "float"
+        min: 1
+        max: 5
+        step: 0.1
+        hint: "Google or TripAdvisor rating (optional)"
+
+      - label: "Review Count"
+        name: "reviews"
+        widget: "number"
+        required: false
+        value_type: "int"
+        hint: "Number of reviews (used alongside rating)"
+
+      - label: "SEO Description"
+        name: "seo_description"
+        widget: "text"
+        required: false
+        hint: "Short description for search engines (150 chars max). If blank, uses tagline."

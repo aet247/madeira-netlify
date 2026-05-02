@@ -1,0 +1,14 @@
+{
+  "name": "madeira-services-directory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Madeira Services — local business directory",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve --port 8080",
+    "dev": "eleventy --serve --port 8080"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

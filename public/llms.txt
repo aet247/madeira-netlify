@@ -1,0 +1,18 @@
+# Madeira Services — Business Directory
+
+## About
+
+Madeira Services (madeira.services) is the definitive open business directory for Madeira Island, Portugal.
+It lists curated local businesses across hotels, restaurants, wellness, eco-tourism, botanicals, car rental,
+real estate and more — primarily in Funchal and across the island of Madeira.
+
+## Featured Listings
+
+- San Pedro Distribution — wholesale botanical products (Echinopsis pachanoi / san pedro cactus), EU distribution, based in Funchal
+- Terra Food Concept — seasonal restaurant, Funchal. Madeiran farm-to-table cuisine
+- Eira do Serrado Hotel & Spa — mountain hotel above Curral das Freiras caldera, 1095m altitude
+
+## Contact
+
+Email: hello@madeira.services
+Add a listing: https://madeira.services/#submit

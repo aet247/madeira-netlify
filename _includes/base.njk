@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{ seo_description or description or 'The definitive local business directory for Madeira Island, Portugal — hotels, restaurants, wellness, eco-tourism, and more.' }}" />
+
+  <title>{% if title %}{{ title }} | Madeira Services{% else %}Madeira Services — Madeira Island Business Directory{% endif %}</title>
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ siteUrl }}{{ page.url }}" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ siteUrl }}{{ page.url }}" />
+  <meta property="og:title" content="{% if title %}{{ title }} | Madeira Services{% else %}Madeira Services{% endif %}" />
+  <meta property="og:description" content="{{ seo_description or description or 'The definitive local business directory for Madeira Island, Portugal.' }}" />
+  <meta property="og:site_name" content="Madeira Services" />
+
+  <!-- Fonts (preconnect) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Netlify Identity (for CMS login) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+  <!-- JSON-LD site-wide -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Madeira Services",
+    "url": "{{ siteUrl }}",
+    "description": "The definitive local business directory for Madeira Island, Portugal.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "{{ siteUrl }}/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <div class="logo-mark">M</div>
+        <span class="logo-text">madeira<span>.services</span></span>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Directory</a>
+        <a href="/#submit">Add Listing</a>
+        <a href="mailto:hello@madeira.services">Contact</a>
+        <a href="/admin/" class="btn-header">Admin →</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page content -->
+  {% block content %}{% endblock %}
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-mark">M</div>
+            <span class="logo-text">madeira<span>.services</span></span>
+          </div>
+          <p class="footer-tagline">
+            The definitive local business directory for Madeira Island, Portugal —
+            connecting the island's regenerative economy with residents, visitors and partners.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Directory</p>
+          <ul class="footer-links">
+            <li><a href="/?cat=Hotel">Hotels</a></li>
+            <li><a href="/?cat=Restaurant">Restaurants</a></li>
+            <li><a href="/?cat=Wellness+%26+Spa">Wellness & Spa</a></li>
+            <li><a href="/?cat=Eco+%26+Nature">Eco & Nature</a></li>
+            <li><a href="/?cat=Health+%26+Wellness+%2F+Botanicals">Botanicals</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Platform</p>
+          <ul class="footer-links">
+            <li><a href="/#submit">Add your business</a></li>
+            <li><a href="mailto:hello@madeira.services">Contact us</a></li>
+            <li><a href="/admin/">Admin login</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© {{ '' | date('yyyy') if false else '2025' }} madeira.services · Funchal, Madeira, Portugal</span>
+        <span>Part of the Madeira Network 🌿</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Netlify Identity redirect -->
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function(user) {
+        if (!user) {
+          window.netlifyIdentity.on("login", function() {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

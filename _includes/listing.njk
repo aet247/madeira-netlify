@@ -1,0 +1,214 @@
+---
+layout: base.njk
+---
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{{ category | default('LocalBusiness') }}",
+  "name": "{{ name }}",
+  "description": "{{ seo_description or tagline or name }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ address }}",
+    "addressLocality": "{{ city or 'Funchal' }}",
+    "addressRegion": "Madeira",
+    "addressCountry": "PT"
+  },
+  "url": "{{ website or (siteUrl + page.url) }}",
+  "telephone": "{{ phone }}",
+  "email": "{{ email }}"{% if rating %},
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ rating }},
+    "reviewCount": {{ reviews or 1 }},
+    "bestRating": 5
+  }{% endif %}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ── Listing hero ───────────────────────────────────────────── -->
+<section class="listing-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Directory</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="/?cat={{ category | urlencode }}">{{ category }}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>{{ name }}</span>
+    </nav>
+
+    <div class="listing-hero-inner">
+      <div class="listing-category-badge">
+        {{ category | categoryIcon }}
+        {{ category }}
+      </div>
+
+      <h1 class="listing-title">{{ name }}</h1>
+
+      {% if tagline %}
+        <p class="listing-tagline">{{ tagline }}</p>
+      {% endif %}
+
+      {% if rating %}
+        <div class="listing-rating-row">
+          <span class="listing-stars">★★★★★</span>
+          <span class="listing-rating-num">{{ rating }}</span>
+          {% if reviews %}
+            <span class="listing-review-count">({{ reviews }} reviews)</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Content + Sidebar ──────────────────────────────────────── -->
+<div class="listing-content">
+
+  <!-- Body -->
+  <article class="listing-body">
+    {{ content | safe }}
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="listing-sidebar">
+
+    <!-- Contact card -->
+    <div class="contact-card">
+      <div class="contact-card-header">
+        <h3>Contact & Details</h3>
+      </div>
+      <div class="contact-items">
+
+        {% if address %}
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <span class="contact-item-label">Address</span>
+              <span class="contact-item-value">{{ address }}{% if city %}, {{ city }}{% endif %}, Madeira</span>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if phone %}
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <span class="contact-item-label">Phone</span>
+              <span class="contact-item-value">
+                <a href="tel:{{ phone }}">{{ phone }}</a>
+              </span>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if whatsapp %}
+          <div class="contact-item">
+            <div class="contact-item-icon">💬</div>
+            <div>
+              <span class="contact-item-label">WhatsApp</span>
+              <span class="contact-item-value">
+                <a href="https://wa.me/{{ whatsapp | replace(' ', '') | replace('+', '') }}" target="_blank" rel="noopener">
+                  Message on WhatsApp →
+                </a>
+              </span>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if email %}
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <span class="contact-item-label">Email</span>
+              <span class="contact-item-value">
+                <a href="mailto:{{ email }}">{{ email }}</a>
+              </span>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if website %}
+          <div class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            <div>
+              <span class="contact-item-label">Website</span>
+              <span class="contact-item-value">
+                <a href="{{ website }}" target="_blank" rel="noopener">
+                  {{ website | replace('https://', '') | replace('http://', '') | truncate(30) }} →
+                </a>
+              </span>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if instagram %}
+          <div class="contact-item">
+            <div class="contact-item-icon">📸</div>
+            <div>
+              <span class="contact-item-label">Instagram</span>
+              <span class="contact-item-value">
+                <a href="https://instagram.com/{{ instagram }}" target="_blank" rel="noopener">
+                  @{{ instagram }}
+                </a>
+              </span>
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+
+      {% if email or whatsapp or website %}
+        <a
+          href="{% if email %}mailto:{{ email }}{% elif whatsapp %}https://wa.me/{{ whatsapp | replace(' ', '') | replace('+', '') }}{% else %}{{ website }}{% endif %}"
+          class="btn-primary"
+          {% if not email %}target="_blank" rel="noopener"{% endif %}
+        >
+          Get in touch →
+        </a>
+      {% endif %}
+    </div>
+
+    <!-- Regen fit badge -->
+    {% if regen_fit %}
+      {% set regen = regen_fit | regenBadge %}
+      <div class="regen-card">
+        <p class="regen-card-title">Madeira Network</p>
+        <span class="regen-badge">
+          <span class="regen-dot" style="background: {{ regen.color }}"></span>
+          {{ regen.label }}
+        </span>
+        <p style="font-size:12px; color:var(--sage); margin-top:8px; line-height:1.5;">
+          This business has been reviewed for its contribution to Madeira's regenerative economy.
+        </p>
+      </div>
+    {% endif %}
+
+    <!-- Google Maps link -->
+    {% if address %}
+      <div style="margin-top:14px;">
+        <a
+          href="https://maps.google.com/?q={{ name | urlencode }} {{ address | urlencode }} Madeira"
+          target="_blank"
+          rel="noopener"
+          style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--green-lt); padding:12px 16px; background:var(--white); border-radius:10px; border:1px solid rgba(45,74,62,.1); transition:all .2s;"
+        >
+          🗺️ Open in Google Maps →
+        </a>
+      </div>
+    {% endif %}
+
+    <!-- Back -->
+    <div style="margin-top:20px; text-align:center;">
+      <a href="/" style="font-size:13px; color:var(--sage);">← Back to directory</a>
+    </div>
+
+  </aside>
+</div>
+
+{% endblock %}

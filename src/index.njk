@@ -1,0 +1,300 @@
+---
+layout: base.njk
+title: "Madeira Island Business Directory"
+seo_description: "Discover 365+ local businesses on Madeira Island — hotels, restaurants, wellness, eco-tourism, car rental, real estate and more in Funchal, Portugal."
+---
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Madeira Services Business Directory",
+  "description": "Curated local businesses on Madeira Island, Portugal",
+  "url": "{{ siteUrl }}/",
+  "numberOfItems": {{ collections.listings | length }},
+  "itemListElement": [
+    {% for listing in collections.listings %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "url": "{{ siteUrl }}{{ listing.url }}",
+      "name": "{{ listing.data.name }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner container">
+    <p class="hero-eyebrow">Madeira Island · Portugal</p>
+    <h1>
+      Discover<br/>
+      <em>Madeira</em>
+    </h1>
+    <p class="hero-sub">
+      The definitive directory of local businesses, experiences and services
+      across Madeira Island — curated for visitors, residents and partners.
+    </p>
+
+    <form class="hero-search" action="/" method="get">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search hotels, restaurants, wellness…"
+        aria-label="Search businesses"
+        autocomplete="off"
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">{{ collections.listings | length }}</span>
+        <span class="stat-label">listings</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">{{ collections.categories | length }}</span>
+        <span class="stat-label">categories</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Funchal</span>
+        <span class="stat-label">& beyond</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Category strip ────────────────────────────────────────── -->
+<nav class="category-strip" aria-label="Browse by category">
+  <div class="category-strip-inner">
+    <a href="/" class="cat-chip {% if not cat %}active{% endif %}">
+      All listings
+    </a>
+    {% for category in collections.categories %}
+    <a
+      href="/?cat={{ category | urlencode }}"
+      class="cat-chip {% if cat == category %}active{% endif %}"
+    >
+      {{ category | categoryIcon }} {{ category }}
+    </a>
+    {% endfor %}
+  </div>
+</nav>
+
+<!-- ── Directory ─────────────────────────────────────────────── -->
+<section class="directory-section">
+  <div class="container">
+
+    <div class="section-header">
+      <h2 class="section-title">
+        {% if cat %}
+          {{ cat | categoryIcon }} {{ cat }}
+        {% else %}
+          All Listings
+        {% endif %}
+        <span>— Madeira Island</span>
+      </h2>
+      <p class="section-meta">
+        {% set filteredListings = collections.listings %}
+        {{ filteredListings | length }} businesses
+      </p>
+    </div>
+
+    <div class="listings-grid" id="listings">
+      {% for listing in collections.listings %}
+        {% set regen = listing.data.regen_fit | regenBadge %}
+        <a href="{{ listing.url }}" class="listing-card">
+          <div class="card-bar"></div>
+          {% if listing.data.featured %}
+            <span class="badge-featured">Featured</span>
+          {% endif %}
+          <div class="card-body">
+            <div class="card-icon-row">
+              <div class="card-icon">{{ listing.data.category | categoryIcon }}</div>
+              {% if listing.data.rating %}
+                <div class="card-rating">
+                  <span class="star">★</span>
+                  {{ listing.data.rating }}
+                  {% if listing.data.reviews %}
+                    <span class="count">({{ listing.data.reviews }})</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+
+            <h3 class="card-name">{{ listing.data.name }}</h3>
+            <span class="card-category">
+              {{ listing.data.category }}
+            </span>
+
+            {% if listing.data.tagline %}
+              <p class="card-tagline">{{ listing.data.tagline }}</p>
+            {% endif %}
+
+            <div class="card-footer">
+              <span class="card-location">
+                📍 {{ listing.data.city or "Funchal" }}, Madeira
+              </span>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      {% else %}
+        <p style="color:var(--sage); font-size:15px; padding:24px 0;">
+          No listings found. <a href="/" style="color:var(--sienna);">View all →</a>
+        </p>
+      {% endfor %}
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="cta-banner">
+      <div class="cta-banner-content">
+        <h2>Is your business missing?</h2>
+        <p>
+          Join the Madeira Network directory and get discovered by thousands of
+          visitors, residents and B2B partners every month — for free.
+        </p>
+      </div>
+      <a href="#submit" class="btn-cta">Add your listing →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Submit form (Netlify Forms) ───────────────────────────── -->
+<section class="submit-section" id="submit">
+  <div class="submit-inner">
+    <h2>List your business</h2>
+    <p>
+      Fill in the form below and your listing will appear in the directory
+      within 48 hours. No technical knowledge required — we do the rest.
+    </p>
+
+    <form
+      name="listing-request"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="contact-form"
+    >
+      <!-- Netlify honeypot -->
+      <p style="display:none">
+        <label>Don't fill this out: <input name="bot-field" /></label>
+      </p>
+      <input type="hidden" name="form-name" value="listing-request" />
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="business-name">Business Name *</label>
+          <input type="text" id="business-name" name="business_name" required placeholder="e.g. Terra Food Concept" />
+        </div>
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select category…</option>
+            <option>Hotel</option>
+            <option>Hotel & Spa</option>
+            <option>Restaurant</option>
+            <option>Food & Wine</option>
+            <option>Car Rental</option>
+            <option>Real Estate</option>
+            <option>Eco & Nature</option>
+            <option>Wellness & Spa</option>
+            <option>Health & Wellness / Botanicals</option>
+            <option>Accommodation</option>
+            <option>Tours & Activities</option>
+            <option>Wholesale & Distribution</option>
+            <option>Transport</option>
+            <option>Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="contact-name">Your Name *</label>
+          <input type="text" id="contact-name" name="contact_name" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Email Address *</label>
+          <input type="email" id="contact-email" name="contact_email" required placeholder="you@example.com" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="phone">Phone / WhatsApp</label>
+          <input type="tel" id="phone" name="phone" placeholder="+351 291 000 000" />
+        </div>
+        <div class="form-group">
+          <label for="website">Website</label>
+          <input type="url" id="website" name="website" placeholder="https://yourbusiness.com" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address / Location</label>
+        <input type="text" id="address" name="address" placeholder="e.g. Rua da Alfândega 12, Funchal" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Tell us about your business</label>
+        <textarea id="description" name="description" rows="4" placeholder="What do you offer? Who are your customers? What makes you special on Madeira?"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit listing →</button>
+    </form>
+  </div>
+</section>
+
+<!-- Client-side search/filter (progressive enhancement) -->
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q') || '';
+  const cat = params.get('cat') || '';
+
+  if (!q && !cat) return;
+
+  const cards = document.querySelectorAll('.listing-card');
+  let visible = 0;
+
+  cards.forEach(function(card) {
+    const name = (card.querySelector('.card-name') || {}).textContent || '';
+    const category = (card.querySelector('.card-category') || {}).textContent || '';
+    const tagline = (card.querySelector('.card-tagline') || {}).textContent || '';
+
+    const matchQ = !q || (name + category + tagline).toLowerCase().includes(q.toLowerCase());
+    const matchCat = !cat || category.trim() === cat;
+
+    if (matchQ && matchCat) {
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  // Update count
+  const meta = document.querySelector('.section-meta');
+  if (meta) meta.textContent = visible + ' business' + (visible !== 1 ? 'es' : '');
+
+  // Update title
+  const title = document.querySelector('.section-title');
+  if (title && cat) {
+    title.innerHTML = cat + ' <span>— Madeira Island</span>';
+  }
+  if (title && q) {
+    title.innerHTML = 'Results for "' + q + '" <span>— Madeira Island</span>';
+  }
+})();
+</script>
+
+{% endblock %}
